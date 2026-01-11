@@ -163,7 +163,27 @@ const EmployeeDashboard = ({ user, onLogout }) => {
 
         {/* Check-in/Check-out Section */}
         <div className="glass-card p-8 mb-6">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">Today's Attendance</h2>
+          <h2 className="text-2xl font-bold text-gray-800 mb-4">Today's Attendance</h2>
+          
+          {/* Location Permission Info */}
+          {!todayAttendance && (
+            <div className="mb-6 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-lg">
+              <div className="flex items-start">
+                <svg className="w-5 h-5 text-blue-500 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                </svg>
+                <div>
+                  <p className="text-sm font-semibold text-blue-800 mb-1">Location Access Required</p>
+                  <p className="text-xs text-blue-700">
+                    Check-in requires location access. If prompted, please allow location permissions. 
+                    <br />
+                    <span className="font-semibold">Tip:</span> Click the lock/info icon in your browser's address bar → Site settings → Allow Location
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+          
           <div className="flex gap-4 items-center">
             {!todayAttendance ? (
               <button
