@@ -56,6 +56,13 @@ const EmployeeDashboard = ({ user, onLogout }) => {
     }
 
     setLoading(true);
+    
+    const options = {
+      enableHighAccuracy: true,
+      timeout: 10000,
+      maximumAge: 0
+    };
+
     navigator.geolocation.getCurrentPosition(
       async (position) => {
         try {
@@ -76,9 +83,32 @@ const EmployeeDashboard = ({ user, onLogout }) => {
         }
       },
       (error) => {
-        toast.error("Unable to get your location");
         setLoading(false);
-      }
+        let errorMessage = "Unable to get your location. ";
+        
+        switch(error.code) {
+          case error.PERMISSION_DENIED:
+            errorMessage += "Please allow location access in your browser settings.";
+            toast.error(errorMessage, { duration: 6000 });
+            // Show detailed instructions
+            setTimeout(() => {
+              toast.info("Click the lock icon in address bar → Site settings → Allow Location", { duration: 8000 });
+            }, 500);
+            break;
+          case error.POSITION_UNAVAILABLE:
+            errorMessage += "Location information is unavailable. Please check your device settings.";
+            toast.error(errorMessage, { duration: 5000 });
+            break;
+          case error.TIMEOUT:
+            errorMessage += "Location request timed out. Please try again.";
+            toast.error(errorMessage, { duration: 5000 });
+            break;
+          default:
+            errorMessage += "An unknown error occurred.";
+            toast.error(errorMessage, { duration: 5000 });
+        }
+      },
+      options
     );
   };
 
